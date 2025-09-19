@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground: #ededed;
+  }
+}
+
+
+body {
+  color: var(--foreground);
+  font-family: 'Arial', Helvetica, sans-serif;
+  background-color: #ffffff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cinzel', serif !important;
+}
+
+/* Page container with 100px horizontal padding */
+.page-container {
+  /* padding-left: 20px;
+  padding-right: 20px; */
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    /* padding-left: 100px;
+    padding-right: 100px; */
+  }
+}
+
+/* Helpers to switch layout at 786px */
+/* Mobile: up to and including 786px */
+@media (max-width: 786px) {
+  .show-desktop { display: none !important; }
+  .show-mobile { display: flex !important; }
+}
+
+/* Desktop: 787px and above */
+@media (min-width: 787px) {
+  .show-desktop { display: flex !important; }
+  .show-mobile { display: none !important; }
+}
