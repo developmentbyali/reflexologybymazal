@@ -16,7 +16,7 @@ export default function TestimonialsPage() {
     }
   ]);
 
-  const addTestimonial = (testimonial) => {
+  const addTestimonial = (testimonial: any) => {
     setTestimonials((prev) => [...prev, testimonial]);
   };
 

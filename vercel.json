@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "package.json", "use": "@vercel/next" }
+  ],
+  "env": {
+    "JWT_SECRET": "${JWT_SECRET}",
+    "DATABASE_URL": "${DATABASE_URL}",
+    "AWS_REGION": "${AWS_REGION}",
+    "AWS_BUCKET": "${AWS_BUCKET}"
+  }
+}

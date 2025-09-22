@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
 
 // Demo post data
-const posts = {
+const posts: Record<string, any> = {
   "do-reflexology-socks-work": {
     title: "Do Reflexology Socks Work?",
     date: "Aug 23",
