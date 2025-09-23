@@ -1,110 +1,12 @@
 "use client";
-// Simple error boundary for Lexical
-function LexicalErrorBoundary({ children }: { children: React.ReactNode }) {
-  return children;
-}
-import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import { FORMAT_TEXT_COMMAND, UNDO_COMMAND, REDO_COMMAND } from "lexical";
-import { INSERT_UNORDERED_LIST_COMMAND, ListNode, ListItemNode } from "@lexical/list";
-import { TOGGLE_LINK_COMMAND } from "@lexical/link";
-// Custom Lexical ImageNode implementation
-import { LexicalNode, DecoratorNode } from "lexical";
-
-class ImageNode extends DecoratorNode<JSX.Element> {
-  __src: string;
-  __alt: string;
-  static getType() {
-    return "image";
-  }
-  static clone(node: ImageNode) {
-    return new ImageNode(node.__src, node.__alt, node.__key);
-  }
-  static importJSON(serializedNode: { src?: string; alt?: string; key?: string }) {
-    return new ImageNode(serializedNode.src || "", serializedNode.alt || "", serializedNode.key);
-  }
-  constructor(src: string = "", alt: string = "", key?: string) {
-    super(key);
-    this.__src = src;
-    this.__alt = alt;
-  }
-  createDOM() {
-    const span = document.createElement("span");
-    return span;
-  }
-  updateDOM() {
-    return false;
-  }
-  decorate() {
-    return <img src={this.__src} alt={this.__alt} style={{ maxWidth: "100%", borderRadius: "8px" }} />;
-  }
-}
-
-function $createImageNode(src: string, alt: string) {
-  return new ImageNode(src, alt);
-}
-
-// Custom LexicalToolbar component (must be top-level)
-function LexicalToolbar() {
-  const [editor] = useLexicalComposerContext();
-  // Helper functions for link and image
-  function insertLink() {
-    const url = prompt("Enter link URL:");
-    if (!url) return;
-    const text = prompt("Enter link text (optional):");
-    if (text) {
-      editor.update(() => {
-        const selection = window.getSelection();
-        if (selection && selection.rangeCount > 0) {
-          const range = selection.getRangeAt(0);
-          range.deleteContents();
-          range.insertNode(document.createTextNode(text));
-        }
-      });
-    }
-    editor.dispatchCommand(TOGGLE_LINK_COMMAND, url);
-  }
-  function insertImage() {
-    const src = prompt("Enter image URL:");
-    if (!src) return;
-    const alt = prompt("Enter alt text (optional):");
-    editor.update(() => {
-      const selection = $getSelection();
-      if (selection) {
-        selection.insertNodes([$createImageNode(src, alt || "")]);
-      }
-    });
-  }
-  return (
-    <div className="flex gap-2 border-b py-2 mb-2 bg-gray-800">
-      <button type="button" title="Bold" className="px-2 py-1 rounded bg-gray-700 text-white hover:bg-blue-700" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}>B</button>
-      <button type="button" title="Italic" className="px-2 py-1 rounded bg-gray-700 text-white hover:bg-blue-700" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}>I</button>
-      <button type="button" title="Underline" className="px-2 py-1 rounded bg-gray-700 text-white hover:bg-blue-700" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")}>U</button>
-      <button type="button" title="List" className="px-2 py-1 rounded bg-gray-700 text-white hover:bg-blue-700" onClick={() => editor.dispatchCommand(INSERT_UNORDERED_LIST_COMMAND, undefined)}>• List</button>
-      <button type="button" title="Undo" className="px-2 py-1 rounded bg-gray-700 text-white hover:bg-blue-700" onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)}>↺</button>
-      <button type="button" title="Redo" className="px-2 py-1 rounded bg-gray-700 text-white hover:bg-blue-700" onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)}>↻</button>
-      <button type="button" title="Insert Link" className="px-2 py-1 rounded bg-gray-700 text-white hover:bg-blue-700" onClick={insertLink}>🔗</button>
-      <button type="button" title="Insert Image" className="px-2 py-1 rounded bg-gray-700 text-white hover:bg-blue-700" onClick={insertImage}>🖼️</button>
-    </div>
-  );
-}
-// Lexical commands
-// Lexical commands already imported above
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { LexicalComposer } from "@lexical/react/LexicalComposer";
-import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
-import { ContentEditable } from "@lexical/react/LexicalContentEditable";
-import { HistoryPlugin } from "@lexical/react/LexicalHistoryPlugin";
-import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
-import { $generateHtmlFromNodes } from "@lexical/html";
-// Custom Lexical toolbar implementation
-import { ListPlugin } from "@lexical/react/LexicalListPlugin";
-import { LinkPlugin } from "@lexical/react/LexicalLinkPlugin";
-import { LinkNode } from "@lexical/link";
-import { AutoFocusPlugin } from "@lexical/react/LexicalAutoFocusPlugin";
-import { $getRoot, $getSelection } from "lexical";
-
-// load SimpleMDE only on client
+import { useEditor, EditorContent } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import Link from '@tiptap/extension-link';
+import Image from '@tiptap/extension-image';
+import CodeBlock from '@tiptap/extension-code-block';
+import Blockquote from '@tiptap/extension-blockquote';
 
 export default function AdminDashboard() {
   const [posts, setPosts] = useState<any[]>([]);
@@ -121,6 +23,23 @@ export default function AdminDashboard() {
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const router = useRouter();
+
+  // Initialize Tiptap editor
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      Link.configure({ openOnClick: false }),
+      Image,
+      CodeBlock,
+      Blockquote,
+    ],
+    content: content || '<p></p>',
+    // Avoid SSR/hydration mismatch in Next.js App Router
+    immediatelyRender: false,
+    onUpdate: ({ editor }) => {
+      setContent(editor.getHTML());
+    },
+  });
 
   useEffect(() => {
     // Check server-side session via cookie
@@ -218,22 +137,34 @@ export default function AdminDashboard() {
     setUploading(true);
     setError('');
     try {
-      // Request presigned URL from server
-      const res = await fetch('/api/uploads', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ filename: file.name, contentType: file.type }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || 'Failed to get upload url');
+      // If running locally and a local upload endpoint exists, use it
+      const useLocal = typeof window !== 'undefined' && (process.env.NODE_ENV !== 'production');
+      if (useLocal) {
+        const formRes = await fetch(`/api/uploads/local?filename=${encodeURIComponent(file.name)}`, {
+          method: 'POST',
+          body: file,
+        });
+        const data = await formRes.json();
+        if (!formRes.ok) throw new Error(data?.error || 'Local upload failed');
+        setImageUrl(data.publicUrl);
+      } else {
+        // Request presigned URL from server
+        const res = await fetch('/api/uploads', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ filename: file.name, contentType: file.type }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error || 'Failed to get upload url');
 
-      // Upload directly to S3 using the presigned URL
-      const uploadRes = await fetch(data.uploadUrl, { method: 'PUT', body: file, headers: { 'Content-Type': file.type } });
-      if (!uploadRes.ok) throw new Error('Upload failed');
+        // Upload directly to S3 using the presigned URL
+        const uploadRes = await fetch(data.uploadUrl, { method: 'PUT', body: file, headers: { 'Content-Type': file.type } });
+        if (!uploadRes.ok) throw new Error('Upload failed');
 
-      // Use the public URL returned by the server
-      setImageUrl(data.publicUrl);
+        // Use the public URL returned by the server
+        setImageUrl(data.publicUrl);
+      }
     } catch (err: any) {
       console.error(err);
       setError(err?.message || 'Failed to upload image');
@@ -244,26 +175,54 @@ export default function AdminDashboard() {
   async function handleWordFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    // Only accept .docx for now
-    if (!file.name.toLowerCase().endsWith('.docx')) {
-      setError('Please upload a .docx file');
-      return;
-    }
     setUploading(true);
     setError('');
     try {
-      // Read the file as an ArrayBuffer
-      const arrayBuffer = await file.arrayBuffer();
-      // Dynamically import mammoth in the browser build
-      const mammoth = await import('mammoth');
-      const result = await mammoth.convertToHtml({ arrayBuffer });
-      const html = result?.value || '';
-      // Set the converted HTML into the content field.
-      // Note: downstream rendering should handle/render HTML safely.
-      setContent(html);
+      if (file.name.toLowerCase().endsWith('.docx')) {
+        // Read the file as an ArrayBuffer
+        const arrayBuffer = await file.arrayBuffer();
+        // Dynamically import mammoth in the browser build
+        const mammoth = await import('mammoth');
+        const result = await mammoth.convertToHtml({ arrayBuffer });
+  const html = result?.value || '';
+  setContent(html);
+  if (editor) editor.commands.setContent(html);
+      } else if (file.name.toLowerCase().endsWith('.md')) {
+        // Read markdown file as text and convert to HTML
+        const text = await file.text();
+        const { marked } = await import('marked');
+  const html = marked.parse(text);
+  setContent(html);
+  if (editor) editor.commands.setContent(html);
+      } else if (file.name.toLowerCase().endsWith('.pdf')) {
+        // Extract text from PDF using pdfjs-dist (use legacy build path and CDN worker fallback)
+        try {
+          // @ts-ignore - pdfjs-dist types/paths differ across installs; import dynamically at runtime
+          const pdfjsLib: any = await import('pdfjs-dist/legacy/build/pdf');
+          // Use a CDN worker as a fallback so the build doesn't need to resolve worker entry paths
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com/pdfjs-dist@latest/build/pdf.worker.min.js';
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          let text = '';
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            text += content.items.map((item: any) => item.str).join(' ') + '\n';
+          }
+          setContent(text);
+          if (editor) editor.commands.setContent(`<p>${text.replace(/\n/g, '<br/>')}</p>`);
+        } catch (err) {
+          console.error('PDF parsing not available', err);
+          setError('PDF parsing not available in this environment.');
+        }
+      } else {
+        setError('Please upload a .docx, .md, or .pdf file');
+        setUploading(false);
+        return;
+      }
     } catch (err: any) {
-      console.error('Word conversion failed', err);
-      setError(err?.message || 'Failed to convert Word file');
+      console.error('File conversion failed', err);
+      setError(err?.message || 'Failed to convert file');
     }
     setUploading(false);
   }
@@ -302,24 +261,10 @@ export default function AdminDashboard() {
     setDeletingId(null);
   }
 
-  // Sidebar navigation and dashboard layout
+  // Dashboard layout (sidebar removed)
   return (
-    <div className="min-h-screen bg-gray-100 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white shadow-lg flex flex-col justify-between py-8 px-6">
-        <div>
-          <h2 className="text-2xl font-bold mb-8 text-blue-700">Admin Panel</h2>
-          <nav className="flex flex-col gap-4">
-            <a href="/admin/dashboard" className="text-blue-600 font-semibold hover:underline">Dashboard</a>
-            <a href="/about" className="text-gray-700 hover:text-blue-600">Site About</a>
-            <a href="/pricing" className="text-gray-700 hover:text-blue-600">Pricing</a>
-            <a href="/" className="text-gray-700 hover:text-blue-600">View Site</a>
-          </nav>
-        </div>
-        <button onClick={handleLogout} className="mt-8 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Logout</button>
-      </aside>
-      {/* Main content */}
-      <main className="flex-1 p-10">
+    <div className="min-h-screen bg-gray-100">
+      <main className="max-w-5xl mx-auto p-10">
         <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
           {/* Summary cards */}
@@ -368,49 +313,93 @@ export default function AdminDashboard() {
             </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">Content</label>
-              <LexicalComposer initialConfig={{
-                namespace: "BlogEditor",
-                theme: {
-                  paragraph: "mb-2",
-                  text: {
-                    base: "text-gray-900"
-                  },
-                },
-                nodes: [
-                  ListNode,
-                  ListItemNode,
-                  LinkNode,
-                  ImageNode,
-                ],
-                onError(error) { console.error(error); },
-              }}>
-                <div className="border rounded bg-white">
-                  {/* Full-featured toolbar */}
-                  <LexicalToolbar />
-                  <RichTextPlugin
-                    contentEditable={<ContentEditable className="p-3 w-full min-h-[160px] bg-white text-gray-900 focus:outline-blue-400" />}
-                    placeholder={<div className="text-gray-400">Write your blog post content here...</div>}
-                    ErrorBoundary={LexicalErrorBoundary}
-                  />
-                  <HistoryPlugin />
-                  <ListPlugin />
-                  <LinkPlugin />
-                  <AutoFocusPlugin />
-                  <OnChangePlugin onChange={editorState => {
-                    editorState.read(() => {
-                      // Get the editor instance from LexicalComposerContext
-                      const [editor] = useLexicalComposerContext();
-                      const html = $generateHtmlFromNodes(editor, null);
-                      setContent(html);
-                    });
-                  }} />
+              <div className="border rounded bg-white shadow-sm">
+                {/* Prominent Tiptap toolbar */}
+                <div className="flex gap-2 border-b py-2 px-3 bg-white">
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().toggleBold().run()}
+                    className={"px-3 py-1 rounded transition " + (editor?.isActive('bold') ? 'bg-blue-600 text-white' : 'bg-gray-100')}
+                  >
+                    B
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().toggleItalic().run()}
+                    className={"px-3 py-1 rounded transition " + (editor?.isActive('italic') ? 'bg-blue-600 text-white' : 'bg-gray-100')}
+                  >
+                    I
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().toggleStrike().run()}
+                    className={"px-3 py-1 rounded transition " + (editor?.isActive('strike') ? 'bg-blue-600 text-white' : 'bg-gray-100')}
+                  >
+                    S
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().toggleBulletList().run()}
+                    className={"px-3 py-1 rounded transition " + (editor?.isActive('bulletList') ? 'bg-blue-600 text-white' : 'bg-gray-100')}
+                  >
+                    • List
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().toggleOrderedList().run()}
+                    className={"px-3 py-1 rounded transition " + (editor?.isActive('orderedList') ? 'bg-blue-600 text-white' : 'bg-gray-100')}
+                  >
+                    1. List
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}
+                    className={"px-3 py-1 rounded transition " + (editor?.isActive('heading', { level: 1 }) ? 'bg-blue-600 text-white' : 'bg-gray-100')}
+                  >
+                    H1
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
+                    className={"px-3 py-1 rounded transition " + (editor?.isActive('heading', { level: 2 }) ? 'bg-blue-600 text-white' : 'bg-gray-100')}
+                  >
+                    H2
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const url = prompt('Enter URL');
+                      if (url) editor?.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
+                    }}
+                    className="px-3 py-1 rounded bg-gray-100"
+                  >
+                    🔗
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const src = prompt('Image URL');
+                      if (src) editor?.chain().focus().setImage({ src }).run();
+                    }}
+                    className="px-3 py-1 rounded bg-gray-100"
+                  >
+                    🖼️
+                  </button>
                 </div>
-              </LexicalComposer>
+                <div className="relative">
+                  <div className="p-4">
+                    <EditorContent editor={editor} className="min-h-[320px] bg-white text-gray-900 p-2 prose max-w-none text-lg" />
+                  </div>
+                  {editor && editor.isEmpty && (
+                    <div className="pointer-events-none absolute inset-0 p-6 text-gray-700 text-lg">Write your blog post content here...</div>
+                  )}
+                </div>
+              </div>
               <div className="text-xs text-gray-500 mt-1">You can also upload a Word (.docx) file below to fill this content automatically.</div>
               <div className="text-sm text-gray-600 mt-1">{content.length} characters</div>
               <div className="mt-2">
                 <label className="block text-sm font-medium text-gray-700 mb-1">Or upload Word file (.docx)</label>
-                <input type="file" accept=".docx" onChange={handleWordFileChange} />
+                <input type="file" accept=".docx,.md,.pdf" onChange={handleWordFileChange} />
               </div>
             </div>
             <div className="md:col-span-2">
@@ -418,7 +407,19 @@ export default function AdminDashboard() {
               <div className="flex items-center gap-3">
                 <input type="file" accept="image/*" onChange={handleFileChange} />
                 {uploading ? <div className="text-sm text-gray-600">Uploading...</div> : null}
-                {imageUrl ? <img src={imageUrl} alt="preview" className="w-24 h-16 object-cover rounded" /> : null}
+                {imageUrl ? (
+                  <div className="flex items-center gap-2">
+                    <img
+                      src={imageUrl}
+                      alt="preview"
+                      className="w-28 h-20 object-cover rounded border"
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                    />
+                    <button type="button" onClick={() => setImageUrl(null)} className="text-sm text-red-600">Remove</button>
+                  </div>
+                ) : (
+                  <div className="w-28 h-20 bg-gray-100 rounded flex items-center justify-center text-gray-400">No image</div>
+                )}
               </div>
             </div>
             <div className="flex gap-2 md:col-span-2">
@@ -449,12 +450,19 @@ export default function AdminDashboard() {
                 <li key={post.id} className="border rounded-lg p-6 shadow-sm bg-gray-50 flex flex-col gap-2">
                   <div className="font-bold text-gray-900 text-lg">{post.title}</div>
                   <div className="text-gray-700 text-sm">{post.slug}</div>
-                  <div className="mt-2 text-gray-700 text-sm">{post.content.slice(0, 100)}...</div>
+                  <div className="mt-2 text-gray-900 text-sm">{post.content.slice(0, 100)}...</div>
                   {post.imageUrl ? (
                     <div className="mt-2">
-                      <img src={post.imageUrl} alt={post.title} className="w-full h-32 object-cover rounded" />
+                      <img
+                        src={post.imageUrl}
+                        alt={post.title}
+                        className="w-full h-32 object-cover rounded"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                      />
                     </div>
-                  ) : null}
+                  ) : (
+                    <div className="mt-2 w-full h-32 bg-gray-100 rounded flex items-center justify-center text-gray-400">No image</div>
+                  )}
                   <div className="mt-2 flex gap-2">
                     <button onClick={() => handleEditClick(post)} className="text-sm bg-yellow-400 px-4 py-1 rounded">Edit</button>
                     <button onClick={() => handleDelete(post.id)} className="text-sm bg-red-500 text-white px-4 py-1 rounded flex items-center gap-2">

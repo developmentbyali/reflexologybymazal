@@ -5,13 +5,15 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 const REGION = process.env.AWS_REGION;
 const BUCKET = process.env.AWS_BUCKET;
 
-if (!REGION || !BUCKET) {
-  // Note: route will still be present but will return an error if env is missing
-}
-
-const s3Client = new S3Client({ region: REGION });
-
 export async function POST(request: Request) {
+  if (!REGION || !BUCKET) {
+    console.error('Missing AWS_REGION or AWS_BUCKET env vars');
+    return NextResponse.json({ error: 'AWS_REGION and AWS_BUCKET environment variables are required for uploads' }, { status: 500 });
+  }
+
+  // Create S3 client after validating env
+  const s3Client = new S3Client({ region: REGION });
+
   try {
     const body = await request.json();
     const { filename, contentType } = body;
