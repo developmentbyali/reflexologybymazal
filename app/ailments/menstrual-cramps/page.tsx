@@ -1,10 +1,20 @@
-import PostLayout from "../../components/PostLayout";
+import BenefitsLayout from "../../components/BenefitsLayout";
+
+const items = [
+  { heading: 'Cramp Relief', body: 'Reflexology targets reflex points linked to the reproductive system to reduce cramping.' },
+  { heading: 'Hormonal Support', body: 'Techniques may help support hormonal balance and cycle comfort.' },
+  { heading: 'Reduced Pain', body: 'Gentle pressure can help lower menstrual pain perception.' },
+  { heading: 'Relaxation', body: 'Sessions promote relaxation and stress reduction during your cycle.' },
+  { heading: 'Improved Circulation', body: 'Better blood flow can ease discomfort.' },
+  { heading: 'Complementary Care', body: 'Supports other self-care and medical strategies.' },
+];
 
 export default function MenstrualCrampsPage() {
   return (
-    <PostLayout title="Menstrual Cramps & Reflexology">
-      <p className="mb-4 text-lg text-gray-800">Menstrual cramps can disrupt daily life. Reflexology may help ease cramps and discomfort by stimulating reflex points related to the reproductive system and promoting relaxation.</p>
-      <p className="mb-4 text-gray-700">Experience a holistic approach to menstrual pain relief with our caring reflexologists.</p>
-    </PostLayout>
+    <BenefitsLayout
+      title="Menstrual Cramps & Reflexology"
+      intro="Menstrual cramps can be eased with reflexology by stimulating points connected to the reproductive system and hormonal balance. Our sessions aim to reduce cramping and help you feel more comfortable during your cycle."
+      items={items}
+    />
   );
 }
