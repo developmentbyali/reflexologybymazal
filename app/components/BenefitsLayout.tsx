@@ -20,20 +20,20 @@ interface BenefitsLayoutProps {
 
 export default function BenefitsLayout({ title, intro = '', items }: BenefitsLayoutProps) {
   const icons = [
-    <ConcentricRings size={40} blur={1.5} className="inline-block" key="i0" />,
-    <StackedHex size={40} gap={6} layers={5} className="inline-block" key="i1" />,
-    <LayeredTriangle size={60} className="inline-block" key="i2" />,
-    <StackedLayers size={45} className="inline-block" key="i3" />,
-    <StackedCircularLayers size={40} className="inline-block" key="i4" />,
-    <StackedTriangleLayers size={40} className="inline-block" key="i5" />,
+    <ConcentricRings size={50} blur={1.5} className="inline-block" key="i0" />,
+    <StackedHex size={50} gap={6} layers={5} className="inline-block" key="i1" />,
+    <LayeredTriangle size={65} className="inline-block" key="i2" />,
+    <StackedLayers size={55} className="inline-block" key="i3" />,
+    <StackedCircularLayers size={50} className="inline-block" key="i4" />,
+    <StackedTriangleLayers size={50} className="inline-block" key="i5" />,
   ];
 
   return (
     <PostLayout title={title}>
-      {intro ? <p className="mb-4 text-gray-700">{intro}</p> : null}
-      <hr className="my-6 border-gray-600" />
+  {intro ? <p className="mb-4 text-gray-700 px-4 sm:px-6 md:px-12 lg:px-[125px]">{intro}</p> : null}
+  <hr className="my-6 border-gray-600 " />
 
-  <section className="max-w-5xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-36 gap-y-24">
+  <section className="max-w-[950px] mx-auto mt-10 px-4 sm:px-6 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 md:gap-x-36 gap-y-10 md:gap-y-24">
         {items.map((it, idx) => (
           <div key={idx} className={`flex ${idx === 2 ? 'gap-3' : 'gap-6'} items-start`}>
             <span className={idx === 2 ? 'mt-0 self-start' : 'mt-1'}>{icons[idx]}</span>

@@ -31,6 +31,27 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'Cinzel', serif !important;
 }
 
+/* Post / MDX content tweaks: larger subheadings and paragraph spacing */
+.prose h2,
+.prose h3 {
+  /* make subheadings more prominent */
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.prose h2 {
+  font-size: 1.6rem; /* ~25.6px */
+}
+
+.prose h3 {
+  font-size: 1.25rem; /* ~20px */
+}
+
+/* Give each paragraph a one-line gap (roughly 1em) */
+.prose p {
+  margin-bottom: 1em;
+}
+
 /* Page container with 100px horizontal padding */
 .page-container {
   /* padding-left: 20px;
@@ -55,4 +76,18 @@ h1, h2, h3, h4, h5, h6 {
 @media (min-width: 787px) {
   .show-desktop { display: flex !important; }
   .show-mobile { display: none !important; }
+}
+
+/* Make images inside MDX prose responsive and add a small utility class for spacing */
+.prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-img {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
 }

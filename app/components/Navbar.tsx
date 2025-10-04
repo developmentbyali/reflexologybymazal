@@ -10,7 +10,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="w-full bg-transparent border-b border-gray-100 py-4">
+    <nav className="w-full bg-white py-4">
       <div className="max-w-[1200px] mx-auto w-full">
         <div className="flex items-center gap-6 px-[10%]">
           {/* Left: logo only */}
@@ -52,7 +52,7 @@ export default function Navbar() {
                 <span className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none group-hover:text-[#3776d6] group-focus-within:text-[#3776d6]" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }}>
                   Ailments
                 </span>
-                <ul className="absolute left-1/2 -translate-x-1/2 top-full w-48 bg-white border-l-4 border-[#3776d6] border-t border-gray-200 shadow-2xl rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 focus-within:opacity-100 focus-within:scale-100 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto focus-within:pointer-events-auto z-50 transition-all duration-200 ease-out py-2">
+                <ul className="absolute left-1/2 -translate-x-1/2 top-full w-48 bg-white rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 focus-within:opacity-100 focus-within:scale-100 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto focus-within:pointer-events-auto z-50 transition-all duration-200 ease-out py-2">
                   <li><Link href="/ailments/sciatica" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Sciatica</Link></li>
                   <li><Link href="/ailments/knee-pain" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Knee Pain</Link></li>
                   <li><Link href="/ailments/hip-pain" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Hip Pain</Link></li>
@@ -71,7 +71,7 @@ export default function Navbar() {
                 <span className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none group-hover:text-[#3776d6] group-focus-within:text-[#3776d6]" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }}>
                   Zones
                 </span>
-                <ul className="absolute left-1/2 -translate-x-1/2 top-full w-56 bg-white border-l-4 border-[#3776d6] border-t border-gray-200 shadow-2xl rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 focus-within:opacity-100 focus-within:scale-100 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto focus-within:pointer-events-auto z-50 transition-all duration-200 ease-out py-2">
+                <ul className="absolute left-1/2 -translate-x-1/2 top-full w-56 bg-white rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 focus-within:opacity-100 focus-within:scale-100 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto focus-within:pointer-events-auto z-50 transition-all duration-200 ease-out py-2">
                   <li><Link href="/zones/ears" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Ear Reflexology</Link></li>
                   <li><Link href="/zones/hands" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition whitespace-nowrap">Hand Reflexology</Link></li>
                   <li><Link href="/zones/feet" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Foot Reflexology</Link></li>
@@ -81,7 +81,7 @@ export default function Navbar() {
                 <span className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none group-hover:text-[#3776d6] group-focus-within:text-[#3776d6]" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }}>
                   About
                 </span>
-                <ul className="absolute left-1/2 -translate-x-1/2 top-full w-40 bg-white border-l-4 border-[#3776d6] border-t border-gray-200 shadow-2xl rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 focus-within:opacity-100 focus-within:scale-100 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto focus-within:pointer-events-auto z-50 transition-all duration-200 ease-out py-2">
+                <ul className="absolute left-1/2 -translate-x-1/2 top-full w-40 bg-white rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100 focus-within:opacity-100 focus-within:scale-100 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto focus-within:pointer-events-auto z-50 transition-all duration-200 ease-out py-2">
                  <li><Link href="/about" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">About</Link></li>
                  <li><Link href="/about/what-is-reflexology" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition whitespace-nowrap">What is Reflexology</Link></li>
                  <li><Link href="/about/testimonials" className="block px-6 py-0.5 text-gray-900 text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Testimonials</Link></li>
@@ -119,7 +119,7 @@ export default function Navbar() {
 
         {/* Mobile menu panel */}
         {open && (
-          <div className="md:hidden bg-white border-t border-gray-100 shadow-2xl z-50">
+          <div className="md:hidden bg-white border-t border-gray-100 z-50">
             <div className="px-6 py-5">
               <ul className="flex flex-col gap-2 text-base font-medium text-gray-800">
                 <li>

@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import LikeButtonWrapper from '../../components/LikeButtonWrapper';
-import prisma from '../../../lib/prisma';
+import fs from 'fs/promises';
+import path from 'path';
+import matter from 'gray-matter';
 
 export const metadata = {
   title: 'Blog - Reflexology by Mazal',
@@ -11,36 +13,62 @@ export const metadata = {
 };
 
 interface BlogMeta {
-  id: number;
   title: string;
-  date: string;
+  date?: string | null;
   readTime?: string | null;
   imageUrl?: string | null;
   slug: string;
 }
 
 async function getPosts(): Promise<BlogMeta[]> {
-  const posts = await prisma.blogPost.findMany({
-    orderBy: { createdAt: 'desc' },
-    select: { id: true, title: true, slug: true, createdAt: true, imageUrl: true },
+  const postsDir = path.join(process.cwd(), 'app', 'about', 'blog', 'posts');
+  let files: string[] = [];
+  try {
+    files = await fs.readdir(postsDir);
+  } catch (err) {
+    // no posts folder or other fs error
+    return [];
+  }
+
+  const mdxFiles = files.filter((f) => f.endsWith('.mdx'));
+  const posts: BlogMeta[] = [];
+  for (const file of mdxFiles) {
+    const full = path.join(postsDir, file);
+    try {
+      const raw = await fs.readFile(full, 'utf8');
+      const { data } = matter(raw);
+      const slug = file.replace(/\.mdx$/, '');
+      posts.push({
+        title: data.title || slug,
+        slug,
+        date: data.date ? new Date(data.date).toISOString() : null,
+        imageUrl: data.image || null,
+        readTime: data.readTime || null,
+      });
+    } catch (err) {
+      // skip invalid file
+      continue;
+    }
+  }
+
+  posts.sort((a, b) => {
+    const da = a.date ? new Date(a.date).getTime() : 0;
+    const db = b.date ? new Date(b.date).getTime() : 0;
+    return db - da;
   });
-  return posts.map((p: { id: number; title: string; slug: string; createdAt: Date; imageUrl?: string | null }) => ({
-    id: p.id,
-    title: p.title,
-    slug: p.slug,
-    date: p.createdAt.toISOString(),
-    imageUrl: p.imageUrl
-  }));
+
+  return posts;
 }
 
 export default async function BlogPage() {
   const posts = await getPosts();
-  function formatDate(iso: string) {
+  function formatDate(iso?: string | null) {
+    if (!iso) return '';
     try {
       const d = new Date(iso);
       return d.toLocaleString('en-US', { month: 'short', day: 'numeric' });
     } catch {
-      return iso;
+      return String(iso);
     }
   }
   return (

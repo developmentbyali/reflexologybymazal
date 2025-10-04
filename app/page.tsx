@@ -7,10 +7,10 @@ export default function Home() {
   return (
     <>
       {/* Hero Section - full-bleed background image (video code commented for future use) */}
-      <section className="relative w-full overflow-hidden h-[100vh]">
+  <section className="relative w-full overflow-hidden h-[530px]">
         {/* Fixed background image using CSS */}
         <div
-          className="absolute inset-0 w-full h-full bg-fixed bg-center bg-cover z-0"
+          className="absolute inset-0 w-full h-full bg-center bg-cover z-0"
           style={{
             backgroundImage: 'url(/images/hero-bg.avif)',
           }}
