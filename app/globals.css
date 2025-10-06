@@ -33,14 +33,19 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Post / MDX content tweaks: larger subheadings and paragraph spacing */
 .prose h2,
-.prose h3 {
-  /* make subheadings more prominent */
-  font-weight: 600;
-  line-height: 1.25;
+.prose h1 {
+  font-size: 40px;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
 }
 
 .prose h2 {
-  font-size: 1.6rem; /* ~25.6px */
+  font-size: 32px;
+  font-family: inherit;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  font-stretch: expanded;
 }
 
 .prose h3 {
@@ -49,21 +54,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Give each paragraph a one-line gap (roughly 1em) */
 .prose p {
-  margin-bottom: 1em;
+  margin-bottom: 1.5em;
+  font-size: 18px;
+  font-family: inherit;
+  font-weight: inherit;
+  color: #2f2e2e;
 }
 
-/* Page container with 100px horizontal padding */
-.page-container {
-  /* padding-left: 20px;
-  padding-right: 20px; */
-}
-
-@media (min-width: 1024px) {
-  .page-container {
-    /* padding-left: 100px;
-    padding-right: 100px; */
-  }
-}
+/* Page container helpers removed (unused) to avoid empty ruleset lint errors */
 
 /* Helpers to switch layout at 786px */
 /* Mobile: up to and including 786px */
@@ -91,3 +89,166 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
 }
+
+/* Key Takeaways styling to match reference */
+.key-takeaways,
+.prose .key-takeaways {
+  margin-bottom: 1.25rem;
+}
+.prose ul.key-takeaways,
+ul.key-takeaways {
+  list-style-type: disc !important;
+  list-style: disc !important;
+  list-style-position: outside !important;
+  padding-left: 2rem !important; /* move bullets inward to match reference */
+  margin-top: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.prose ul.key-takeaways li,
+ul.key-takeaways li {
+  margin-bottom: 1rem;
+  line-height: 1.85;
+  color: #2f2e2e;
+  font-size: 18px;
+  display: list-item !important;
+}
+.prose ul.key-takeaways li::marker,
+ul.key-takeaways li::marker {
+  font-size: 12px !important;
+  color: #2f2e2e !important;
+}
+/* Fallback: insert visible bullet before li if markers are still suppressed */
+/* Scoped to blog posts only */
+.post-content ul.key-takeaways,
+.post-content .prose ul.key-takeaways {
+  list-style: none !important; /* we'll draw a custom marker */
+  padding-left: 1.5rem !important;
+}
+.post-content ul.key-takeaways li {
+  position: relative;
+  margin-bottom: 0.9rem;
+  padding-left: 0.9rem;
+}
+.post-content ul.key-takeaways li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: #2f2e2e; /* marker color - change to match screenshot */
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.post-content ul.key-takeaways.small-markers li::before {
+  width: 6px;
+  height: 6px;
+}
+.post-content ul.key-takeaways.large-markers li::before {
+  width: 10px;
+  height: 10px;
+}
+.post-content ul.key-takeaways.marker-red li::before {
+  background: #a43b3b;
+}
+
+/* Recent posts card styling */
+.recent-posts {
+  margin-top: 2rem;
+}
+.recent-posts .card {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.recent-posts .card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+.recent-posts .card .card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+}
+.recent-posts .card .title {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: #1a4150;
+  margin-bottom: 12px;
+}
+.recent-posts .card .divider {
+  height: 1px;
+  background: #eee;
+  margin: 8px 0 12px 0;
+}
+.recent-posts .card .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.recent-posts .card .meta .date {
+  font-size: 12px;
+  color: #9ca3af;
+}
+.recent-posts .card .meta .like {
+  color: #ef4444;
+  font-size: 18px;
+}
+
+/* Comments UI */
+.comments-card {
+  border: 1px solid #e6e6e6;
+  padding: 28px;
+  background: #fff;
+}
+.comments-title {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #1a4150; /* darker title color for contrast */
+  font-weight: 600;
+}
+.comments-divider {
+  height: 2px;
+  background: #cfcfcf; /* darker divider for visibility */
+  margin-bottom: 14px;
+}
+.comments-body {
+  padding: 8px 0;
+}
+.comments-textarea {
+  width: 100%;
+  height: 120px;
+  border: 1px solid #ddd;
+  padding: 18px;
+  resize: vertical;
+  font-size: 14px;
+}
+.comments-icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.icons-left { display: flex; gap: 10px; }
+.icon-btn {
+  background: transparent; border: none; font-size: 18px; cursor: pointer;
+}
+.icon-btn svg { opacity: 0.8; transition: opacity .15s, transform .12s; }
+.icon-btn:hover svg,
+.icon-btn:focus svg { opacity: 1; transform: translateY(-1px); }
+.comments-footer {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
+}
+.login-note { color: #6b7280; font-size: 14px; }
+.footer-actions { display:flex; gap: 12px; align-items:center; }
+.btn-link { background: transparent; border: none; color: #6b7280; cursor:pointer; }
+.btn-primary { background:#2f5961; color:white; border:none; padding:8px 14px; cursor:pointer; }
