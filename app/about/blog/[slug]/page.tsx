@@ -4,50 +4,20 @@ import matter from 'gray-matter';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
-import rehypeSanitize from 'rehype-sanitize';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import Link from 'next/link';
 import prisma from '../../../../lib/prisma';
 import LikeButtonWrapper from '../../../components/LikeButtonWrapper';
 import ShareActions from '../../../components/ShareActions';
 
 export default async function BlogPostPage({ params }: any) {
-  const rawSlug = params.slug || '';
+  // Next.js may give `params` as an async object in some environments; await to be safe
+  const resolvedParams = await params;
+  const rawSlug = (resolvedParams && resolvedParams.slug) ? resolvedParams.slug : '';
   const slug = decodeURIComponent(rawSlug).toLowerCase().replace(/\s+/g, '-');
 
-  // Fetch a few recent posts. Try Prisma first; if the DB is unreachable, fall back to local MDX files.
+  // Fetch a few recent posts. Try Prisma first; if the DB is unreachable or empty, fall back to local MDX files.
   let recentPosts: Array<any> = [];
-  try {
-    recentPosts = await prisma.blogPost.findMany({
-      where: { slug: { not: slug } },
-      orderBy: { createdAt: 'desc' },
-  take: 3,
-      select: { slug: true, title: true, imageUrl: true, createdAt: true },
-    });
-  } catch (dbErr) {
-    // Prisma unavailable; fallback to reading local MDX posts
-    try {
-      const postsDir = path.join(process.cwd(), 'app', 'about', 'blog', 'posts');
-      const files = await fs.readdir(postsDir);
-      const posts = await Promise.all(
-        files.filter(f => f.endsWith('.mdx')).map(async (f) => {
-          const full = path.join(postsDir, f);
-          const raw = await fs.readFile(full, 'utf8');
-          const { data } = matter(raw);
-          return {
-            slug: f.replace(/\.mdx$/, ''),
-            title: data.title || '',
-            imageUrl: data.image || null,
-            createdAt: data.date ? new Date(data.date) : new Date(0),
-          };
-        })
-      );
-      posts.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-  recentPosts = posts.filter(p => p.slug !== slug).slice(0, 3);
-    } catch (fsErr) {
-      // if even filesystem access fails, leave recentPosts empty
-      recentPosts = [];
-    }
-  }
   try {
     recentPosts = await prisma.blogPost.findMany({
       where: { slug: { not: slug } },
@@ -56,7 +26,11 @@ export default async function BlogPostPage({ params }: any) {
       select: { slug: true, title: true, imageUrl: true, createdAt: true },
     });
   } catch (dbErr) {
-    // Prisma not available (likely dev without DB). Fallback: read local MDX posts directory.
+    // ignore — we'll attempt filesystem fallback below
+  }
+
+  // If Prisma returned nothing (or threw), fallback to reading local MDX posts
+  if (!recentPosts || recentPosts.length === 0) {
     try {
       const postsDir = path.join(process.cwd(), 'app', 'about', 'blog', 'posts');
       const files = await fs.readdir(postsDir);
@@ -78,8 +52,8 @@ export default async function BlogPostPage({ params }: any) {
           // ignore malformed files
         }
       }
-  posts.sort((a, b) => (b.createdAt as Date).getTime() - (a.createdAt as Date).getTime());
-  recentPosts = posts.slice(0, 3);
+      posts.sort((a, b) => (b.createdAt as Date).getTime() - (a.createdAt as Date).getTime());
+      recentPosts = posts.slice(0, 3);
     } catch (fsErr) {
       recentPosts = [];
     }
@@ -100,8 +74,39 @@ export default async function BlogPostPage({ params }: any) {
           <div className="prose prose-base max-w-none text-gray-900 post-content" style={{ margin: 0, padding: 0 }}>
             {/* Render markdown content server-side.
                 rehypeRaw allows embedding simple raw HTML blocks in markdown,
-                and rehypeSanitize sanitizes the parsed HTML to avoid unsafe content. */}
-            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]}>{content}</ReactMarkdown>
+                and rehypeSanitize sanitizes the parsed HTML to avoid unsafe content.
+                We extend the default schema to allow className on all elements so
+                author-supplied classes (like key-takeaways) are preserved. */}
+            {
+              // extend default schema to allow className on all elements
+            }
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[
+                rehypeRaw,
+                [
+                  rehypeSanitize,
+                  {
+                    ...defaultSchema,
+                    attributes: {
+                      ...((defaultSchema && defaultSchema.attributes) || {}),
+                      '*': [
+                        ...(((defaultSchema && defaultSchema.attributes && defaultSchema.attributes['*']) as any) || []),
+                        'className',
+                        'class'
+                      ]
+                    }
+                  }
+                ]
+              ]}
+              components={{
+                ul: ({ node, children, ...props }: any) => (
+                  <ul className="key-takeaways" {...props}>{children}</ul>
+                )
+              }}
+            >
+              {content}
+            </ReactMarkdown>
           </div>
             {/* Share actions and like button */}
             <div className="max-w-[940px] w-full">
