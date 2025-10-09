@@ -110,7 +110,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 .prose ul.key-takeaways,
 ul.key-takeaways {
-  list-style-type: disc !important;
   list-style: disc !important;
   list-style-position: outside !important;
   padding-left: 2rem !important; /* move bullets inward to match reference */
@@ -132,7 +131,6 @@ ul.key-takeaways {
   line-height: 1.85;
   color: #2f2e2e;
   font-size: 18px;
-  display: list-item !important;
 }
 .post-content ul.key-takeaways li::marker,
 .post-content .prose ul.key-takeaways li::marker {
@@ -180,15 +178,9 @@ ul.key-takeaways {
 /* decorative open-quote (large, faint) */
 .post-content .prose blockquote::before,
 .post-content blockquote::before {
-  content: '\201C' !important;
-  position: absolute !important;
-  left: 12px !important; /* sit inside the padded area, overlapping the bar */
-  top: 12px !important;
-  font-size: 54px !important; /* large decorative glyph */
-  color: rgba(35,79,81,0.08) !important; /* very faint */
-  line-height: 1 !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
+  /* decorative quote glyph is intentionally hidden later; keep selector but remove unused rules */
+  content: '' !important;
+  display: none !important;
 }
 
 /* Specific reference-style blockquote used for highlighted sentences */
@@ -196,14 +188,11 @@ ul.key-takeaways {
 .post-content .ref-quote {
   border-left: 4px solid #1a4150 !important; /* thinner deep teal bar */
   background: var(--background) !important;
-  /* padding: 20px 20px 20px 32px !important; */
-  /* margin: 22px 0 !important; */
   color: #2f2e2e !important;
-  /* font-family: inherit !important; */
   font-style: normal !important;
   font-size: 24px !important;
   line-height: 1.35 !important;
-    border-radius: 0 !important;
+  border-radius: 0 !important;
   position: relative !important;
 }
 .ref-quote::before,

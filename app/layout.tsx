@@ -18,6 +18,26 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Reflexology by Mazal | Pain Relief & Wellness",
   description: "Experience professional reflexology for pain relief, stress reduction, and holistic wellness in your area. Book your session with Reflexology by Mazal today!",
+  openGraph: {
+    title: 'Reflexology by Mazal | Pain Relief & Wellness',
+    description: 'Experience professional reflexology for pain relief, stress reduction, and holistic wellness in your area. Book your session with Reflexology by Mazal today!',
+    url: 'https://example.com',
+    siteName: 'Reflexology by Mazal',
+    images: [
+      {
+        url: 'https://example.com/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Reflexology by Mazal',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Reflexology by Mazal | Pain Relief & Wellness',
+    description: 'Experience professional reflexology for pain relief, stress reduction, and holistic wellness in your area.',
+    images: ['https://example.com/og-image.jpg'],
+  },
 };
 
 export default function RootLayout({
@@ -31,6 +51,23 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
   <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        {/* JSON-LD structured data for Organization/local business - replace placeholders with real data */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "name": "Reflexology by Mazal",
+          "url": "https://example.com",
+          "logo": "https://example.com/logo.svg",
+          "telephone": "+1-555-555-5555",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "",
+            "addressLocality": "",
+            "addressRegion": "",
+            "postalCode": "",
+            "addressCountry": ""
+          }
+        }) }} />
         <header>
           <Navbar />
         </header>
