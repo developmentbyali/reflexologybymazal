@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import Link from "next/link";
 import ImageSlider from "./components/ImageSlider";
 import Footer from "./components/Footer";
 
@@ -52,11 +53,13 @@ export default function Home() {
           >
             Are you living with pain? At Reflexology by Mazal, we specialize in reflexology - a proven natural and holistic solution to relieve, manage, and prevent it. Our dedicated team of certified reflexologists assists in creating an atmosphere of well-being and vitality without discomfort or pain, offering <b style={{ fontWeight: 600 }}>reflexology for pain relief</b> management.
           </p>
-          <button
-            className="font-sans border border-[#1a4150] text-[#1a4150] px-5 py-2 sm:px-8 sm:py-3 rounded bg-white hover:bg-[#0f3d2e] hover:text-white transition text-base sm:text-lg"
-          >
-            Request an Appointment
-          </button>
+          <Link href="/about/contact" className="inline-block">
+            <button
+              className="font-sans border border-[#1a4150] text-[#1a4150] px-5 py-2 sm:px-8 sm:py-3 rounded bg-white hover:bg-[#0f3d2e] hover:text-white transition text-base sm:text-lg"
+            >
+              Request an Appointment
+            </button>
+          </Link>
         </section>
 
         {/* Make Every Treatment Unforgettable Section */}
@@ -75,11 +78,13 @@ export default function Home() {
             >
               Relieve stress through a unique and transformative reflexology session with Mazal. Treating issues from acute back pain to difficulty sleeping to arthritis by stimulating the nervous system. Applied pressure to the feet, hands, and ears allow recirculation of blood through the body pinpointing nerve endings.
             </p>
-            <button
-              className="font-sans border border-[#1a4150] text-[#1a4150] px-4 py-2 sm:px-6 sm:py-2 rounded bg-white hover:bg-[#0f3d2e] hover:text-white transition text-sm sm:text-base mx-auto"
-            >
-              Read more
-            </button>
+            <Link href="/about" className="inline-block">
+              <button
+                className="font-sans border border-[#1a4150] text-[#1a4150] px-4 py-2 sm:px-6 sm:py-2 rounded bg-white hover:bg-[#0f3d2e] hover:text-white transition text-sm sm:text-base mx-auto"
+              >
+                Read more
+              </button>
+            </Link>
           </div>
           {/* Right: Image */}
           <div className="flex items-start sm:px-4">
@@ -270,7 +275,9 @@ export default function Home() {
           {/* Button */}
           <div className="flex-1 flex justify-center md:justify-start">
             <a
-              href="#"
+              href="https://www.healingbymoses.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-[#4d7686] text-white text-lg px-10 py-4 rounded-full font-normal shadow hover:bg-[#33505a] transition"
               style={{ fontFamily: 'Cinzel, serif' }}
             >

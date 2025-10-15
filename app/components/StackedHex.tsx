@@ -17,55 +17,26 @@ export default function StackedHex({
   className,
   ariaHidden = true,
 }: Props) {
-  const defaultColors = ['#1e1e1e', '#3b3b3b', '#6f6f6f', '#8a8a8a', '#e6e6e6'];
-  const c = colors && colors.length >= layers ? colors : defaultColors;
-
-  const totalHeight = size + gap * (layers - 1);
-  const scaleY = size / totalHeight;
-
-  const clip = 'polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)';
+  // New SVG-based implementation. Keep props for compatibility.
+  // The provided SVG uses viewBox width 121 and height 140 (viewBox="39.5 30 121 140").
+  const VIEWBOX = { w: 121, h: 140 };
+  const height = Math.round((size * VIEWBOX.h) / VIEWBOX.w);
 
   return (
     <span className={className} aria-hidden={ariaHidden}>
-      <span
-        style={{ display: 'inline-block', width: size, height: size, position: 'relative' }}
-        aria-hidden={ariaHidden}
-      >
-        <span
-          style={{
-            position: 'absolute',
-            left: 0,
-            top: 0,
-            width: size,
-            height: totalHeight,
-            transformOrigin: 'top left',
-            transform: `scaleY(${scaleY})`,
-            display: 'block',
-          }}
-        >
-          {Array.from({ length: layers }).map((_, i) => {
-            const idx = i; // 0-based: bottom is 0
-            const translateY = gap * (layers - 1 - idx);
-            const bg = c[idx] ?? defaultColors[idx % defaultColors.length];
-            return (
-              <div
-                key={i}
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  top: 0,
-                  transform: `translateY(${translateY}px)`,
-                  width: size,
-                  height: size,
-                  background: bg,
-                  clipPath: clip,
-                  borderRadius: 2,
-                }}
-              />
-            );
-          })}
-        </span>
-      </span>
+      <svg preserveAspectRatio="xMidYMid meet" data-bbox="39.5 30 121 140" viewBox="39.5 30 121 140" xmlns="http://www.w3.org/2000/svg" data-type="color" role="presentation" aria-hidden={ariaHidden} aria-label={ariaHidden ? '' : 'stacked hex'} width={size} height={height}>
+        <defs>
+          <style>{`#comp-loofmk1w__item-ker6vlu0 svg [data-color="1"] {fill: #2F2E2E;}`}</style>
+        </defs>
+        <g>
+          <path opacity=".15" fill="#4acdde" d="M100 30L39.5 65.1v40.6L100 70.8l60.5 34.9v29.2-69.8L100 30z" data-color="1"></path>
+          <path fill="#4acdde" opacity=".25" d="M100 70.8l-60.5 34.9v11.9l60.5-35 60.5 35v17.3-29.2L100 70.8z" data-color="1"></path>
+          <path fill="#4acdde" opacity=".4" d="M100 82.6l-60.5 35v11.9l60.5-35 60.5 35v5.4-17.3l-60.5-35z" data-color="1"></path>
+          <path fill="#4acdde" opacity=".6" d="M100 94.5l-60.5 35v5.4l5.6 3.2 54.9-31.7 54.9 31.7 5.6-3.2v-5.4l-60.5-35z" data-color="1"></path>
+          <path opacity=".8" fill="#4acdde" d="M45.1 138.1l12.1 7.1 42.8-24.8 42.8 24.8 12.1-7.1-54.9-31.7-54.9 31.7z" data-color="1"></path>
+          <path fill="#4acdde" d="M57.2 145.2L100 170l42.8-24.8-42.8-24.8-42.8 24.8z" data-color="1"></path>
+        </g>
+      </svg>
     </span>
   );
 }

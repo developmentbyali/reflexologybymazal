@@ -22,7 +22,7 @@ export default function BenefitsLayout({ title, intro = '', items }: BenefitsLay
   const icons = [
     <ConcentricRings size={50} blur={1.5} className="inline-block" key="i0" />,
     <StackedHex size={50} gap={6} layers={5} className="inline-block" key="i1" />,
-    <LayeredTriangle size={65} className="inline-block" key="i2" />,
+    <LayeredTriangle size={50} className="inline-block" key="i2" />,
     <StackedLayers size={55} className="inline-block" key="i3" />,
     <StackedCircularLayers size={50} className="inline-block" key="i4" />,
     <StackedTriangleLayers size={50} className="inline-block" key="i5" />,

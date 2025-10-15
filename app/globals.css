@@ -2,6 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted Cinzel custom weights (place font files in public/fonts/)
+   Required files (add these to your repo):
+   - public/fonts/Cinzel-200.woff2
+   - public/fonts/Cinzel-200.woff
+   - public/fonts/Cinzel-400.woff2
+   - public/fonts/Cinzel-400.woff
+*/
+@font-face {
+  font-family: 'CinzelCustom';
+  src: url('/fonts/Cinzel-200.woff2') format('woff2'),
+       url('/fonts/Cinzel-200.woff') format('woff');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CinzelCustom';
+  src: url('/fonts/Cinzel-400.woff2') format('woff2'),
+       url('/fonts/Cinzel-400.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -329,3 +353,23 @@ ul.key-takeaways {
 .footer-actions { display:flex; gap: 12px; align-items:center; }
 .btn-link { background: transparent; border: none; color: #6b7280; cursor:pointer; }
 .btn-primary { background:#2f5961; color:white; border:none; padding:8px 14px; cursor:pointer; }
+
+/* Special link style used in blog posts when default anchor styles are overridden */
+.post-content .special-link,
+.prose .special-link,
+.special-link {
+  color: #4a6d7e !important;
+  font-weight: 500 !important;
+  display: inline-block !important;
+  /* border-bottom: 2px solid #2563eb !important; */
+  /* padding-bottom: 2px !important; */
+  text-decoration: underline !important; /* prefer border underline */
+}
+
+/* Note: CSS cannot change an anchor's target or rel attributes. To ensure
+   all post links open in a new tab and include rel="noopener noreferrer",
+   a small client-side script is used: `app/components/ForceTargetBlank.tsx`.
+   The script runs globally via import in `app/layout.tsx` and adds the
+   attributes to anchors matching `.special-link`, `.post-content a`, or
+   `.prose a` at runtime (also watches for dynamically added anchors).
+*/

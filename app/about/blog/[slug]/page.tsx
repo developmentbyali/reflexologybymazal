@@ -10,6 +10,49 @@ import prisma from '../../../../lib/prisma';
 import LikeButtonWrapper from '../../../components/LikeButtonWrapper';
 import ShareActions from '../../../components/ShareActions';
 
+// Small helper: ensure anchors in pre-rendered HTML include `special-link` class
+function addSpecialLinkClassToHtml(html: string) {
+  if (!html) return html;
+  try {
+    // Add class to <a ...> tags that don't already have class or append to existing class
+    return html.replace(/<a([^>]*?)>/g, (match, attrs) => {
+      let result = match;
+      if (/class=/.test(attrs)) {
+        result = `<a${attrs.replace(/class=(['"])(.*?)\1/, (m: string, q: string, cls: string) => `class=${q}${cls} special-link${q}`)}>`;
+      } else {
+        result = `<a${attrs} class="special-link">`;
+      }
+      // Ensure links open in a new tab safely
+      if (!/target=/.test(result)) {
+        result = result.replace(/<a/, '<a target="_blank"');
+      }
+      if (!/rel=/.test(result)) {
+        result = result.replace(/<a([^>]*?)>/, (m) => m.replace(/<a/, '<a rel="noopener noreferrer"'));
+      }
+      return result;
+    });
+  } catch (e) {
+    return html;
+  }
+}
+
+// When exporting a fully static site (output: 'export'), Next needs
+// generateStaticParams() for dynamic routes so it can pre-render them.
+export async function generateStaticParams() {
+  try {
+    const postsDir = path.join(process.cwd(), 'app', 'about', 'blog', 'posts');
+    const files = await fs.readdir(postsDir);
+    const slugs = files
+      .filter((f) => f.endsWith('.mdx'))
+      .map((f) => f.replace(/\.mdx$/, ''));
+
+    return slugs.map((s) => ({ slug: s }));
+  } catch (err) {
+    // If filesystem not available at build time, return empty to avoid build crash
+    return [];
+  }
+}
+
 export default async function BlogPostPage({ params }: any) {
   // Next.js may give `params` as an async object in some environments; await to be safe
   const resolvedParams = await params;
@@ -102,7 +145,29 @@ export default async function BlogPostPage({ params }: any) {
               components={{
                 ul: ({ node, children, ...props }: any) => (
                   <ul className="key-takeaways" {...props}>{children}</ul>
-                )
+                ),
+                a: ({ node, href, children, ...props }: any) => {
+                  // Force a predictable class and inline style so our link is visible even
+                  // if some global stylesheet strips anchor styles or uses higher specificity.
+                  const baseStyle: React.CSSProperties = {
+                    color: '#4a6d7e',
+                    fontWeight: 500,
+                    display: 'inline-block',
+                    textDecoration: 'underline'
+                  };
+                  return (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={(props && props.className) ? props.className + ' special-link' : 'special-link'}
+                      style={{ ...(props && props.style ? props.style : {}), ...baseStyle }}
+                      {...props}
+                    >
+                      {children}
+                    </a>
+                  );
+                }
               }}
             >
               {content}
@@ -129,7 +194,7 @@ export default async function BlogPostPage({ params }: any) {
       {recentPosts && recentPosts.length > 0 ? (
         <div className="max-w-[1100px] w-full mt-10 mx-auto px-4 recent-posts">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-2xl font-cinzel text-[#1a4150]">Recent Posts</h3>
+                <h3 className="text-2xl font-sans text-[#1a4150]" style={{ fontSize: '18px' }}>Recent posts</h3>
             <Link href="/about/blog"><span className="text-sm text-gray-500">See All</span></Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -221,13 +286,13 @@ export default async function BlogPostPage({ params }: any) {
         <div
           className="prose prose-base max-w-none text-gray-900 post-content"
           style={{ margin: 0, padding: 0 }}
-          dangerouslySetInnerHTML={{ __html: post.content }}
+          dangerouslySetInnerHTML={{ __html: addSpecialLinkClassToHtml(post.content) }}
         />
         <div className="mt-4 text-xs text-gray-400">Slug: <code>{slug}</code></div>
         {/* Recent posts (fallback) */}
         {recentPosts && recentPosts.length > 0 ? (
           <div className="max-w-[940px] w-full mt-10">
-            <h3 className="text-2xl font-cinzel text-[#1a4150] mb-4" style={{ fontSize: '26px' }}>Recent posts</h3>
+            <h3 className="text-2xl font-sans text-[#1a4150] mb-4" style={{ fontSize: '18px' }}>Recent posts</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {recentPosts.map((r: any) => (
                 <Link key={r.slug} href={`/about/blog/${r.slug}`} className="flex items-center gap-4 p-4 bg-gray-50 rounded hover:shadow">

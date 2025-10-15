@@ -54,7 +54,7 @@ export default function TestimonialsPage() {
           <h3 className="text-2xl md:text-3xl text-[#29404b] font-sans mb-8">To see more raving reviews, check out my Yelp and Groupon page</h3>
           <div className="flex items-center justify-center gap-12">
             <img src="/images/testimonial-3-1.avif" alt="Groupon" className="w-32 md:w-40 lg:w-56" />
-            <img src="/images/testimonial-3-2.avif" alt="Yelp" className="w-32 md:w-40 lg:w-56" />
+            <img src="/images/yelp-logo.png" alt="Yelp" className="w-32 md:w-40 lg:w-56" />
 
           </div>
           

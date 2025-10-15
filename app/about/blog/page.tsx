@@ -73,7 +73,7 @@ export default async function BlogPage() {
   }
   return (
     <div className="min-h-screen w-full bg-white px-4 py-10">
-      <h1 className="font-cinzel text-3xl md:text-4xl text-[#1a4150] mb-8 font-normal tracking-wide text-center">All Posts</h1>
+  <h1 className="text-[15px] font-light text-left mb-8 tracking-wide" style={{ fontFamily: 'sans-serif !important', color: '#4a6d7e' }}>All Posts</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
         {posts.map(post => (
           <Link href={`/about/blog/${post.slug}`} key={post.slug} className="block overflow-hidden transition cursor-pointer relative group focus:outline-none focus:ring-0">
@@ -85,9 +85,9 @@ export default async function BlogPage() {
               )}
               <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/25 to-black/60"></div>
 
-              <div className="absolute top-4 left-4 text-white text-sm flex items-center gap-3 border-0 shadow-none">
-                <span className="px-3 py-1 border-0">{formatDate(post.date)}</span>
-                <span className="px-3 py-1 border-0">{post.readTime || '—'}</span>
+              <div className="absolute top-7 left-4 text-white text-sm flex items-center  border-0 shadow-none">
+               <span className="px-3 py-1 border-0 font-sans text-[12px] font-light" style={{ fontFamily: 'sans-serif' }}>{formatDate(post.date)}</span>
+               <span className="px-3 py-1 border-0 font-sans text-[12px] font-light" style={{ fontFamily: 'sans-serif' }}>{post.readTime || '—'}</span>
               </div>
 
               <div className="absolute top-4 right-4 text-white/90"> 
@@ -101,7 +101,7 @@ export default async function BlogPage() {
               </div>
 
               <div className="absolute left-6 bottom-8 right-6 text-white">
-                <h2 className="font-cinzel text-2xl md:text-3xl lg:text-4xl leading-tight drop-shadow-md text-white transition-colors group-hover:text-[#0e3c53]">{post.title}</h2>
+                <h2 className="font-cinzel text-[26px] leading-tight drop-shadow-md text-white transition-colors group-hover:text-[#0e3c53]">{post.title}</h2>
                   <div className="mt-4 border-t border-white/40 pt-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       {/* Like button (client) */}

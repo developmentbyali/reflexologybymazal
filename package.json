@@ -7,15 +7,22 @@
   "author": "",
   "main": "tailwind.config.js",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node ./scripts/generate-chunk-proxies.js",
-    "start": "next start",
-    "prisma:seed": "ts-node --esm prisma/seed.ts",
-    "prisma:generate": "prisma generate"
+  "dev": "next dev",
+  "build": "next build && node ./scripts/generate-chunk-proxies.js",
+  "build:production": "node ./scripts/build-production.js",
+  "start": "next start",
+  "export": "next export",
+  "serve": "npx serve out",
+  "prisma:seed": "ts-node --esm prisma/seed.ts",
+  "prisma:generate": "prisma generate"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.0.0",
     "@aws-sdk/s3-request-presigner": "^3.0.0",
+    "@fortawesome/fontawesome-svg-core": "^7.1.0",
+    "@fortawesome/free-brands-svg-icons": "^7.1.0",
+    "@fortawesome/free-solid-svg-icons": "^7.1.0",
+    "@fortawesome/react-fontawesome": "^3.1.0",
     "@lexical/react": "^0.35.0",
     "@prisma/client": "^6.16.2",
     "@tiptap/core": "^3.4.4",

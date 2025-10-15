@@ -1,9 +1,11 @@
 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Cinzel } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ForceTargetBlank from "./components/ForceTargetBlank";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,6 +14,12 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const cinzelLight = Cinzel({
+  weight: ["400"],
+  variable: "--font-cinzel-light",
   subsets: ["latin"],
 });
 
@@ -50,7 +58,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
-  <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+  <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${cinzelLight.variable} antialiased`}>
         {/* JSON-LD structured data for Organization/local business - replace placeholders with real data */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
@@ -71,6 +79,8 @@ export default function RootLayout({
         <header>
           <Navbar />
         </header>
+        {/* Client script ensures anchors open in a new tab when necessary */}
+        <ForceTargetBlank />
         <main className="page-container">{children}</main>
         <footer>
           <Footer />
