@@ -47,12 +47,13 @@
 
 body {
   color: var(--foreground);
-  font-family: 'cinel', serif;
+  /* Use the loaded font variables from layout.tsx */
+  font-family: var(--font-geist-sans), 'Inter', Arial, sans-serif;
   background-color: #ffffff;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Cinzel', serif !important;
+  font-family: var(--font-cinzel-light), 'Cinzel', serif !important;
 }
 
 /* Post / MDX content tweaks: larger subheadings and paragraph spacing */
