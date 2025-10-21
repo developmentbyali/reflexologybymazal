@@ -69,7 +69,8 @@ export default async function BlogPostPage({ params }: any) {
       select: { slug: true, title: true, imageUrl: true, createdAt: true },
     });
   } catch (dbErr) {
-    // ignore — we'll attempt filesystem fallback below
+    console.error('[BlogPostPage] Prisma error:', dbErr);
+    recentPosts = [];
   }
 
   // If Prisma returned nothing (or threw), fallback to reading local MDX posts

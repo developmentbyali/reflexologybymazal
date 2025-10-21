@@ -30,7 +30,7 @@ export default function ConcentricRings({
       viewBox="30 30 140 140"
       xmlns="http://www.w3.org/2000/svg"
       data-type="color"
-      role={isDecorative ? 'presentation' : 'img'}
+      role={isDecorative ? 'img' : 'img'}
       aria-hidden={isDecorative}
       aria-label={isDecorative ? undefined : 'concentric rings'}
       className={className}

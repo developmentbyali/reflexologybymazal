@@ -20,7 +20,7 @@ export default function Home() {
         {/* Hero content constrained to page padding (10% each side) */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full px-2 sm:px-4 md:px-[10%] max-w-[1100px] mx-auto py-8 sm:py-12 md:py-[80px]">
           <h1 className="font-cinzel text-[#0f3d2e] font-normal leading-tight text-[20px] xs:text-[24px] sm:text-[30px] md:text-[40px] lg:text-[54px] mb-4 sm:mb-6 text-center">
-            Unlock the Secret to Pain Relief<br className="block md:hidden" /> With Reflexology by Mazal
+            Unlock the Secret to Pain Relief<br/> With Reflexology by Mazal
           </h1>
           <svg height="8" className="mx-auto block mb-8 text-[#0f3d2e]" preserveAspectRatio="xMidYMid meet" data-bbox="-98.5 170.5 197 59" xmlns="http://www.w3.org/2000/svg" viewBox="-98.5 170.5 197 59" role="img" aria-label="Squiggly Line on Reflexology Website">
             <g>

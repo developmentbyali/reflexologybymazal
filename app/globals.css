@@ -31,6 +31,10 @@
   --foreground: #171717;
 }
 
+.font-roboto {
+  font-family: var(--font-roboto-light), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -47,13 +51,8 @@
 
 body {
   color: var(--foreground);
-  /* Use the loaded font variables from layout.tsx */
-  font-family: var(--font-geist-sans), 'Inter', Arial, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   background-color: #ffffff;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-cinzel-light), 'Cinzel', serif !important;
 }
 
 /* Post / MDX content tweaks: larger subheadings and paragraph spacing */

@@ -1,7 +1,7 @@
 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Cinzel } from "next/font/google";
+import { Cinzel, Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -20,6 +20,12 @@ const geistMono = Geist_Mono({
 const cinzelLight = Cinzel({
   weight: ["400"],
   variable: "--font-cinzel-light",
+  subsets: ["latin"],
+});
+
+const robotoLight = Roboto({
+  weight: ["300"],
+  variable: "--font-roboto-light",
   subsets: ["latin"],
 });
 
@@ -57,8 +63,10 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        {/* Diagnostic: temporary inline style to confirm layout is applied. Remove after verification. */}
+        <style>{`body { outline: 6px solid magenta !important; }`}</style>
       </head>
-  <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${cinzelLight.variable} antialiased`}>
+  <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${cinzelLight.variable} ${robotoLight.variable} antialiased`}>
         {/* JSON-LD structured data for Organization/local business - replace placeholders with real data */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",

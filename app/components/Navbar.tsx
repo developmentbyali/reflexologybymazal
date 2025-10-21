@@ -7,10 +7,10 @@ import { Cinzel } from "next/font/google";
 const cinzel = Cinzel({ subsets: ["latin"], weight: "400" });
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); // Only used for mobile menu
 
   return (
-    <nav className="w-full bg-white py-4">
+    <nav className="w-full bg-white py-2">
       <div className="max-w-[1200px] mx-auto w-full">
         <div className="flex items-center gap-6 px-[10%]">
           {/* Left: logo only */}
@@ -48,52 +48,55 @@ export default function Navbar() {
               <li>
                 <Link href="/" className="py-0 px-[10px] transition-colors" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }}>Home</Link>
               </li>
-              <li>
-                <details className="relative">
-                  <summary className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }} aria-haspopup="true">
-                    Ailments
-                  </summary>
-                  <ul className="absolute left-1/2 -translate-x-1/2 top-full w-48 bg-white rounded-xl z-50 transition-all duration-150 ease-out py-2 shadow-lg" style={{ fontFamily: "var(--font-geist-sans), 'Inter', Arial, sans-serif", color: '#071e29' }}>
-                    <li><Link href="/ailments/sciatica" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Sciatica</Link></li>
-                    <li><Link href="/ailments/knee-pain" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Knee Pain</Link></li>
-                    <li><Link href="/ailments/hip-pain" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Hip Pain</Link></li>
-                    <li><Link href="/ailments/constipation" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Constipation</Link></li>
-                    <li><Link href="/ailments/sinus" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Sinus</Link></li>
-                    <li><Link href="/ailments/insomnia" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Insomnia</Link></li>
-                    <li><Link href="/ailments/back-pain" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Back Pain</Link></li>
-                    <li><Link href="/ailments/fibromyalgia" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Fibromyalgia</Link></li>
-                    <li><Link href="/ailments/rheumatoid-arthritis" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Rheumatoid Arthritis</Link></li>
-                    <li><Link href="/ailments/nausea" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Nausea</Link></li>
-                    <li><Link href="/ailments/migraine" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Migraine</Link></li>
-                    <li><Link href="/ailments/menstrual-cramps" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Menstrual Cramps</Link></li>
-                  </ul>
-                </details>
+              <li className="relative group" tabIndex={0}>
+                <span className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none group-hover:text-[#3776d6] group-focus-within:text-[#3776d6]" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }}>
+                  Ailments
+                </span>
+                <ul
+                  className="absolute left-1/2 -translate-x-1/2 top-full w-48 bg-white rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 pointer-events-none group-hover:pointer-events-auto z-50 transition-all duration-200 ease-out py-2"
+                  style={{ fontFamily: "var(--font-geist-sans), 'Inter', Arial, sans-serif", color: '#071e29' }}
+                >
+                  <li><Link href="/ailments/sciatica" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Sciatica</Link></li>
+                  <li><Link href="/ailments/knee-pain" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Knee Pain</Link></li>
+                  <li><Link href="/ailments/hip-pain" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Hip Pain</Link></li>
+                  <li><Link href="/ailments/constipation" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Constipation</Link></li>
+                  <li><Link href="/ailments/sinus" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Sinus</Link></li>
+                  <li><Link href="/ailments/insomnia" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Insomnia</Link></li>
+                  <li><Link href="/ailments/back-pain" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Back Pain</Link></li>
+                  <li><Link href="/ailments/fibromyalgia" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Fibromyalgia</Link></li>
+                  <li><Link href="/ailments/rheumatoid-arthritis" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Rheumatoid Arthritis</Link></li>
+                  <li><Link href="/ailments/nausea" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Nausea</Link></li>
+                  <li><Link href="/ailments/migraine" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Migraine</Link></li>
+                  <li><Link href="/ailments/menstrual-cramps" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Menstrual Cramps</Link></li>
+                </ul>
               </li>
-              <li>
-                <details className="relative">
-                  <summary className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }} aria-haspopup="true">
-                    Zones
-                  </summary>
-                  <ul className="absolute left-1/2 -translate-x-1/2 top-full w-56 bg-white rounded-xl z-50 transition-all duration-150 ease-out py-2 shadow-lg" style={{ fontFamily: "var(--font-geist-sans), 'Inter', Arial, sans-serif", color: '#071e29' }}>
-                    <li><Link href="/zones/ears" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Ear Reflexology</Link></li>
-                    <li><Link href="/zones/hands" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition whitespace-nowrap">Hand Reflexology</Link></li>
-                    <li><Link href="/zones/feet" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Foot Reflexology</Link></li>
-                  </ul>
-                </details>
+              <li className="relative group" tabIndex={0}>
+                <span className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none group-hover:text-[#3776d6] group-focus-within:text-[#3776d6]" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }}>
+                  Zones
+                </span>
+                <ul
+                  className="absolute left-1/2 -translate-x-1/2 top-full w-56 bg-white rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 pointer-events-none group-hover:pointer-events-auto z-50 transition-all duration-200 ease-out py-2"
+                  style={{ fontFamily: "var(--font-geist-sans), 'Inter', Arial, sans-serif", color: '#071e29' }}
+                >
+                  <li><Link href="/zones/ears" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Ear Reflexology</Link></li>
+                  <li><Link href="/zones/hands" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition whitespace-nowrap">Hand Reflexology</Link></li>
+                  <li><Link href="/zones/feet" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Foot Reflexology</Link></li>
+                </ul>
               </li>
-              <li>
-                <details className="relative">
-                  <summary className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }} aria-haspopup="true">
-                    About
-                  </summary>
-                  <ul className="absolute left-1/2 -translate-x-1/2 top-full w-40 bg-white rounded-xl z-50 transition-all duration-150 ease-out py-2 shadow-lg" style={{ fontFamily: "var(--font-geist-sans), 'Inter', Arial, sans-serif", color: '#071e29' }}>
-                   <li><Link href="/about" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">About</Link></li>
-                   <li><Link href="/about/what-is-reflexology" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition whitespace-nowrap">What is Reflexology</Link></li>
-                   <li><Link href="/about/testimonials" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Testimonials</Link></li>
-                   <li><Link href="/about/blog" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Blog</Link></li>
-                   <li><Link href="/about/contact" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Contact</Link></li>
-                  </ul>
-                </details>
+              <li className="relative group" tabIndex={0}>
+                <span className="py-0 px-[10px] flex items-center gap-1 transition-colors cursor-pointer select-none group-hover:text-[#3776d6] group-focus-within:text-[#3776d6]" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }}>
+                  About
+                </span>
+                <ul
+                  className="absolute left-1/2 -translate-x-1/2 top-full w-40 bg-white rounded-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 pointer-events-none group-hover:pointer-events-auto z-50 transition-all duration-200 ease-out py-2"
+                  style={{ fontFamily: "var(--font-geist-sans), 'Inter', Arial, sans-serif", color: '#071e29' }}
+                >
+                 <li><Link href="/about" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">About</Link></li>
+                 <li><Link href="/about/what-is-reflexology" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition whitespace-nowrap">What is Reflexology</Link></li>
+                 <li><Link href="/about/testimonials" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Testimonials</Link></li>
+                 <li><Link href="/about/blog" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Blog</Link></li>
+                 <li><Link href="/about/contact" className="block px-6 py-0.5 text-[#071e29] text-sm hover:bg-[#eaf1fb] hover:text-[#3776d6] font-medium transition">Contact</Link></li>
+                </ul>
               </li>
               <li>
                 <Link href="/pricing" className="py-0 px-[10px] transition-colors" style={{ fontFamily: 'din-next-w01-light, sans-serif', fontSize: '14px', color: '#0e3c53', fontStretch: 'ultra-condensed', fontWeight: 300 }}>Pricing</Link>
